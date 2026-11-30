@@ -49,7 +49,7 @@
           <a href="/tr/contact" data-lang="tr" lang="tr" hreflang="tr" class="active" aria-current="page">TR</a>
         </div>
         <a href="/tr/contact" class="nav-cta" data-i18n="nav.cta">İletişime geçin</a>
-        <button class="nav-burger" aria-label="Menu" aria-controls="main-nav">☰</button>
+        <button class="nav-burger" aria-label="Menü" aria-controls="main-nav" aria-expanded="false">☰</button>
       </div>
     </div>
   </header>
@@ -134,8 +134,8 @@
             <label for="cf-message" data-i18n="form.message">Mesaj</label>
             <textarea id="cf-message" name="message" rows="6" required></textarea>
           </div>
-          <button type="submit" class="btn btn-dark" data-i18n="form.submit">Mesaj gönder</button>
-          <p class="form-note" data-i18n="form.note">Gönder'e bastığınızda e-posta uygulamanız mesajınız hazır şekilde açılır; bu sitede hiçbir veri saklanmaz.</p>
+          <p class="form-note" id="form-email-help" data-i18n="form.note">E-posta uygulamanızda bir taslak açılır. Mesajı oradan kontrol edip gönderin veya doğrudan akmin@akminmaden.com adresine yazın.</p>
+          <button type="submit" class="btn btn-dark" aria-describedby="form-email-help" data-i18n="form.submit">E-posta hazırla</button>
         </form>
       </div>
     </section>

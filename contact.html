@@ -49,7 +49,7 @@
           <a href="/tr/contact" data-lang="tr" lang="tr" hreflang="tr">TR</a>
         </div>
         <a href="/contact" class="nav-cta" data-i18n="nav.cta">Get in touch</a>
-        <button class="nav-burger" aria-label="Menu" aria-controls="main-nav">☰</button>
+        <button class="nav-burger" aria-label="Menu" aria-controls="main-nav" aria-expanded="false">☰</button>
       </div>
     </div>
   </header>
@@ -134,8 +134,8 @@
             <label for="cf-message" data-i18n="form.message">Message</label>
             <textarea id="cf-message" name="message" rows="6" required></textarea>
           </div>
-          <button type="submit" class="btn btn-dark" data-i18n="form.submit">Send message</button>
-          <p class="form-note" data-i18n="form.note">Submitting opens your email client with the message pre-filled — nothing is stored on this site.</p>
+          <p class="form-note" id="form-email-help" data-i18n="form.note">Opens your email app with a draft. Review and send it there, or email akmin@akminmaden.com directly.</p>
+          <button type="submit" class="btn btn-dark" aria-describedby="form-email-help" data-i18n="form.submit">Open email app</button>
         </form>
       </div>
     </section>

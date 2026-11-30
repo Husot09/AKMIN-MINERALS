@@ -124,8 +124,8 @@ const I18N = {
     "form.interest.rd": "R&D",
     "form.interest.other": "Other",
     "form.message": "Message",
-    "form.submit": "Send message",
-    "form.note": "Submitting opens your email client with the message pre-filled — nothing is stored on this site.",
+    "form.submit": "Open email app",
+    "form.note": "Opens your email app with a draft. Review and send it there, or email akmin@akminmaden.com directly.",
 
     // Tool preview
     "tool.kicker": "In-house tools",
@@ -260,8 +260,8 @@ const I18N = {
     "form.interest.rd": "Ar-Ge",
     "form.interest.other": "Diğer",
     "form.message": "Mesaj",
-    "form.submit": "Mesaj gönder",
-    "form.note": "Gönder'e bastığınızda e-posta uygulamanız mesajınız hazır şekilde açılır; bu sitede hiçbir veri saklanmaz.",
+    "form.submit": "E-posta hazırla",
+    "form.note": "E-posta uygulamanızda bir taslak açılır. Mesajı oradan kontrol edip gönderin veya doğrudan akmin@akminmaden.com adresine yazın.",
 
     "tool.kicker": "Kurum içi araçlar",
     "tool.title": "Kendi yazılımımızla reçete geliştirme.",
@@ -319,10 +319,15 @@ function renderDemo(lang) {
 
   const shot = TOOL_SHOTS.find((s) => s.id === demoActive) || TOOL_SHOTS[0];
 
-  tabs.innerHTML = "";
-  TOOL_SHOTS.forEach((s) => {
+  tabs.setAttribute("role", "group");
+  tabs.setAttribute("aria-label", I18N[lang]["tool.kicker"]);
+  // Keep the same buttons mounted so keyboard focus survives a selection.
+  if (!tabs.children.length) TOOL_SHOTS.forEach((s) => {
     const btn = document.createElement("button");
     btn.type = "button";
+    btn.id = "tool-choice-" + s.id;
+    btn.dataset.shot = s.id;
+    btn.setAttribute("aria-controls", "demo-stage");
     btn.className = "demo-tab" + (s.id === demoActive ? " active" : "");
     btn.textContent = s.tab[lang] || s.tab.en;
     btn.addEventListener("click", () => {
@@ -332,6 +337,14 @@ function renderDemo(lang) {
     tabs.appendChild(btn);
   });
 
+  Array.from(tabs.children).forEach((btn) => {
+    const choice = TOOL_SHOTS.find((item) => item.id === btn.dataset.shot);
+    btn.textContent = choice.tab[lang] || choice.tab.en;
+    btn.classList.toggle("active", choice.id === demoActive);
+    btn.setAttribute("aria-pressed", String(choice.id === demoActive));
+  });
+  stage.setAttribute("role", "region");
+  stage.setAttribute("aria-labelledby", "tool-choice-" + shot.id);
   const label = shot.tab[lang] || shot.tab.en;
   stage.innerHTML =
     '<p class="demo-caption"><strong>' + label + " — </strong>" + (shot.caption[lang] || shot.caption.en) + "</p>" +
@@ -373,7 +386,20 @@ document.addEventListener("DOMContentLoaded", () => {
   const burger = document.querySelector(".nav-burger");
   const nav = document.querySelector(".main-nav");
   if (burger && nav) {
-    burger.addEventListener("click", () => nav.classList.toggle("open"));
+    const setMenuOpen = (open, returnFocus = false) => {
+      nav.classList.toggle("open", open);
+      burger.setAttribute("aria-expanded", String(open));
+      if (returnFocus) burger.focus();
+    };
+    burger.addEventListener("click", () => setMenuOpen(!nav.classList.contains("open")));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && nav.classList.contains("open")) setMenuOpen(false, true);
+    });
+    nav.addEventListener("click", (event) => {
+      if (event.target.closest("a")) setMenuOpen(false);
+    });
+    const mobileMenu = window.matchMedia("(max-width: 760px)");
+    mobileMenu.addEventListener("change", () => setMenuOpen(false));
   }
 
   // Footer year

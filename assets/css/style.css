@@ -1,3 +1,5 @@
+/* Hallmark · checked · redesign: polish · genre: modern-minimal · theme: brand · copy: verbatim · v2.0.0 */
+/* Critique: preserve the real mineral imagery; make enquiries and control states clearer. */
 /* ============================================================
    Akmin Industrial Minerals — style.css
    Palette drawn from the Akmin logo: deep navy + powder blue,
@@ -17,6 +19,9 @@
   --radius-sm: 9px;
   --maxw: 1140px;
   --shadow: 0 10px 30px rgba(10, 15, 46, 0.08);
+  --field-edge: #78859a;
+  --focus: #2e6da4;
+  --paper: #ffffff;
   --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
@@ -132,7 +137,7 @@ a { color: inherit; text-decoration: none; }
 
 .hero {
   position: relative;
-  min-height: 78vh;
+  min-height: 78svh;
   display: flex;
   align-items: flex-end;
   color: #fff;
@@ -730,7 +735,7 @@ a { color: inherit; text-decoration: none; }
 
 /* ---------- Reveal animation ---------- */
 
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal { opacity: 1; transform: none; }
 .reveal.visible { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -767,13 +772,73 @@ a { color: inherit; text-decoration: none; }
   .nav-cta { display: none; }
   .materials-grid { grid-template-columns: 1fr; }
   .form-row { grid-template-columns: 1fr; }
-  .hero { min-height: 66vh; }
+  .hero { min-height: 66svh; }
   .section { padding: 64px 0; }
 }
 
 @media (max-width: 520px) {
   .stats-grid, .services-grid { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- Design polish: readability, access and enquiry hierarchy ---------- */
+html, body { overflow-x: clip; }
+h1, h2, h3 { min-width: 0; overflow-wrap: break-word; text-wrap: balance; }
+p { text-wrap: pretty; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+.hero, .page-hero, .cta-band, .site-footer { --focus: var(--accent); }
+.btn { white-space: nowrap; min-height: 48px; }
+.btn:active, .nav-cta:active, .demo-tab:active { opacity: 0.85; }
+button:disabled { cursor: not-allowed; opacity: 0.6; }
+.lang-toggle [data-lang] { min-height: 44px; display: inline-flex; align-items: center; }
+.lang-toggle { overflow: visible; }
+.lang-toggle [data-lang]:first-child { border-radius: 999px 0 0 999px; }
+.lang-toggle [data-lang]:last-child { border-radius: 0 999px 999px 0; }
+.nav-burger { min-width: 44px; min-height: 44px; }
+.kicker, .section-head .kicker {
+  color: var(--accent-deep);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+  margin-bottom: 12px;
+}
+.hero .kicker, .page-hero .kicker { color: var(--accent); }
+.footer-col h4 { font-size: 15px; letter-spacing: normal; text-transform: none; }
+.footer-bottom { color: var(--accent); }
+.materials-grid, .split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; row-gap: 0; }
+.service { background: transparent; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 22px 0; }
+.service .service-num { display: none; }
+.service h3 { font-size: 19px; }
+.service p { font-size: 16px; max-width: 48ch; }
+.tool-section > .container { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 48px; align-items: start; }
+.tool-section .section-head { margin-bottom: 0; }
+.demo-window { background: transparent; color: var(--ink); border-radius: 0; box-shadow: none; border-top: 2px solid var(--line); }
+.demo-body { padding: 20px 0 0; }
+.demo-tabs { gap: 8px; }
+.demo-tab { color: var(--ink-soft); background: var(--surface); border-color: var(--field-edge); font-size: 14px; }
+.demo-tab:hover { color: var(--ink); border-color: var(--accent-deep); }
+.demo-tab.active { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+.demo-shot { padding: 0; border: 0; border-radius: 0; background: transparent; }
+.demo-shot img { max-height: 280px; object-fit: contain; }
+.demo-caption { color: var(--ink-soft); font-size: 16px; margin-inline: 0; }
+.demo-caption strong { color: var(--ink); }
+.demo-note { padding: 16px 0 0; border-top: 0; margin-top: 0; color: var(--muted); font-size: 14px; }
+.materials-enquiry { margin-top: 24px; }
+.page-hero .materials-enquiry { color: var(--ink); }
+.form-group input, .form-group select, .form-group textarea { border-color: var(--field-edge); font-size: 16px; }
+.form-group input:focus-visible, .form-group select:focus-visible, .form-group textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.form-note { margin: 0 0 18px; font-size: 14px; }
+@media (max-width: 960px) {
+  .split, .tool-section > .container { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+}
+@media (max-width: 520px) {
+  .services-grid, .materials-grid { grid-template-columns: minmax(0, 1fr); }
+  .demo-tab { font-size: 13px; padding: 11px 10px; }
 }
 
 /* ---------- Header: keep labels on one line (longer Turkish labels) ---------- */

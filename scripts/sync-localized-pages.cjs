@@ -40,6 +40,7 @@ function render(source, page, lang) {
           <a href="${route(page, 'en')}" data-lang="en" lang="en" hreflang="en"${lang === 'en' ? ' class="active" aria-current="page"' : ''}>EN</a>
           <a href="${route(page, 'tr')}" data-lang="tr" lang="tr" hreflang="tr"${lang === 'tr' ? ' class="active" aria-current="page"' : ''}>TR</a>
         </div>`);
+  html = html.replace(/(<button class="nav-burger"[^>]*aria-label=")[^"]*(")/, '$1' + (lang === 'tr' ? 'Menü' : 'Menu') + '$2');
   const [title, description] = pages[page][lang];
   html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${escape(title)}</title>`);
   html = html.replace(/<meta name="description"[^>]*\/>/, `<meta name="description" content="${escape(description)}" />`);
