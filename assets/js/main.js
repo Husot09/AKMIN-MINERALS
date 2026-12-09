@@ -104,12 +104,11 @@ const I18N = {
     // Contact page
     "contact.hero.kicker": "Contact",
     "contact.hero.title": "Start a technical conversation.",
-    "contact.hero.sub": "Tell us about your material requirements, formulation challenge or R&D question. By form, phone or email.",
+    "contact.hero.sub": "Tell us about your material requirements, formulation challenge or R&D question. By form or email.",
 
     "contact.info.address.title": "Address",
     "contact.info.company": "Akmin Industrial Minerals Industry and Trade Inc.",
     "contact.info.address.text": "Adnan Menderes Bulvarı 87/2, Şevketiye Mah., Çine / Aydın 09500, Türkiye",
-    "contact.info.phone.title": "Phone",
     "contact.info.email.title": "Email",
 
     "form.name": "Name",
@@ -240,12 +239,11 @@ const I18N = {
 
     "contact.hero.kicker": "İletişim",
     "contact.hero.title": "Teknik bir görüşme başlatalım.",
-    "contact.hero.sub": "Hammadde ihtiyacınızı, reçeteyle ilgili sorunuzu veya Ar-Ge talebinizi bize iletin. Form, telefon ya da e-posta ile.",
+    "contact.hero.sub": "Hammadde ihtiyacınızı, reçeteyle ilgili sorunuzu veya Ar-Ge talebinizi bize iletin. Form veya e-posta ile.",
 
     "contact.info.address.title": "Adres",
     "contact.info.company": "Akmin Endüstri Mineralleri Sanayi ve Ticaret A.Ş.",
     "contact.info.address.text": "Türkiye, Aydın/Çine Şevketiye Mahallesi Adnan Menderes Bulvarı No: 87/2",
-    "contact.info.phone.title": "Telefon",
     "contact.info.email.title": "E-posta",
 
     "form.name": "Ad Soyad",

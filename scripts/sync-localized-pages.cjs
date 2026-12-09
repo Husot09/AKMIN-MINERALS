@@ -21,8 +21,8 @@ const pages = {
     tr: ['Hakkımızda | Akmin Endüstri Mineralleri', 'Akmin’in Türkiye feldspat sektöründeki kırk yıllık deneyimini, mineral işleme, ihracat ve uzun vadeli kaynak geliştirme çalışmalarını tanıyın.'],
   },
   contact: {
-    en: ['Contact Akmin | Feldspar & Quartz Supply Enquiries', 'Contact Akmin in Çine, Aydın about feldspar and quartz supply, formulation development and technical consultancy. Call +90 549 669 0909.'],
-    tr: ['İletişim | Akmin Feldspat ve Kuvars', 'Feldspat ve kuvars tedariki, reçete geliştirme ve teknik danışmanlık için Çine, Aydın’daki Akmin ile iletişime geçin. Telefon: +90 549 669 0909.'],
+    en: ['Contact Akmin | Feldspar & Quartz Supply Enquiries', 'Contact Akmin in Çine, Aydın about feldspar and quartz supply, formulation development and technical consultancy.'],
+    tr: ['İletişim | Akmin Feldspat ve Kuvars', 'Feldspat ve kuvars tedariki, reçete geliştirme ve teknik danışmanlık için Çine, Aydın’daki Akmin ile iletişime geçin.'],
   },
 };
 const route = (page, lang) => (lang === 'tr' ? '/tr' : '') + (page === 'index' ? (lang === 'tr' ? '' : '/') : '/' + page);
@@ -47,7 +47,7 @@ function render(source, page, lang) {
   html = html.replace(/^\s*<meta property="og:[^\n]+\n/gm, '\n');
   html = html.replace(/\n  <!-- SEO metadata -->[\s\S]*?<!-- End SEO metadata -->\n/, '\n');
   const url = origin + route(page, lang);
-  const org = { '@type': 'Organization', '@id': origin + '/#organization', name: 'Akmin Industrial Minerals', legalName: 'Akmin Endüstri Mineralleri Sanayi ve Ticaret A.Ş.', url: origin + '/', sameAs: ['https://www.linkedin.com/company/akmin-industrial-minerals/'], email: 'akmin@akminmaden.com', telephone: '+90-549-669-0909', address: { '@type': 'PostalAddress', streetAddress: 'Adnan Menderes Bulvarı 87/2, Şevketiye Mah.', addressLocality: 'Çine', addressRegion: 'Aydın', postalCode: '09500', addressCountry: 'TR' } };
+  const org = { '@type': 'Organization', '@id': origin + '/#organization', name: 'Akmin Industrial Minerals', legalName: 'Akmin Endüstri Mineralleri Sanayi ve Ticaret A.Ş.', url: origin + '/', sameAs: ['https://www.linkedin.com/company/akmin-industrial-minerals/'], email: 'akmin@akminmaden.com', address: { '@type': 'PostalAddress', streetAddress: 'Adnan Menderes Bulvarı 87/2, Şevketiye Mah.', addressLocality: 'Çine', addressRegion: 'Aydın', postalCode: '09500', addressCountry: 'TR' } };
   const graph = [org, { '@type': 'WebPage', '@id': url + '#webpage', url, name: title, description, inLanguage: lang, about: { '@id': org['@id'] } }];
   const metadata = `
   <!-- SEO metadata -->
